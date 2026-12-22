@@ -1,0 +1,26 @@
+{
+  "name": "日本語初歩 — Рабочая тетрадь (34 урока)",
+  "short_name": "日本語初歩",
+  "description": "Интерактивная рабочая тетрадь по учебнику японского языка 日本語初歩: все 34 урока, упражнения, тексты, словари и кандзи.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f3ec",
+  "theme_color": "#c84b31",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

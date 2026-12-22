@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>日本語初歩 — Тетрадь (34 урока)</title>
+  <meta name="description" content="Интерактивная рабочая тетрадь по учебнику японского языка 日本語初歩: все 34 урока, упражнения, тексты, словари и иероглифы." />
+  <meta name="theme-color" content="#c84b31" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="日本語初歩" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --paper: #fffdf9;
+      --paper-alt: #f1ece1;
+      --ink: #1e2328;
+      --ink-muted: #5d6670;
+      --border: #dfd7c8;
+      --border-strong: #c4b9a4;
+      --accent: #274c77;
+      --accent-soft: #e6eef7;
+      --accent-hover: #1c395b;
+      --hanko: #c84b31;
+      --hanko-soft: #fbeae6;
+      --ok: #257a55;
+      --ok-soft: #e6f5ee;
+      --err: #c23b2b;
+      --err-soft: #fdecea;
+      --hint: #9c6514;
+      --hint-soft: #fdf5e4;
+      --shadow: 0 2px 10px rgba(30, 35, 40, 0.06);
+      --jp-font: "Yu Gothic UI", "Meiryo", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      --ui-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --jp-scale: 1;
+    }
+
+    [data-theme="dark"] {
+      --bg: #14171c;
+      --paper: #1c2128;
+      --paper-alt: #242a33;
+      --ink: #ebeff4;
+      --ink-muted: #9aa4b2;
+      --border: #303845;
+      --border-strong: #465063;
+      --accent: #6da3e0;
+      --accent-soft: #1f2d3f;
+      --accent-hover: #8bb8eb;
+      --hanko: #e36a52;
+      --hanko-soft: #3a2220;
+      --ok: #4ec48e;
+      --ok-soft: #1a3328;
+      --err: #ee6c5e;
+      --err-soft: #3b2020;
+      --hint: #e3b25d;
+      --hint-soft: #332a1a;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--ui-font);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .jp {
+      font-family: var(--jp-font);
+      font-size: calc(1.16rem * var(--jp-scale));
+      letter-spacing: 0.03em;
+      line-height: 1.9;
+    }
+    .jp-sm {
+      font-family: var(--jp-font);
+      font-size: calc(0.98rem * var(--jp-scale));
+      letter-spacing: 0.02em;
+    }
+
+    /* Shell */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--paper);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .brand {
+      padding: 16px 16px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-stamp {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--hanko); color: #fff;
+      font-family: var(--jp-font); font-weight: 700; font-size: 1.12rem;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand-text h1 { margin: 0; font-size: 1.02rem; font-weight: 700; line-height: 1.2; }
+    .brand-text p { margin: 2px 0 0; font-size: 0.76rem; color: var(--ink-muted); }
+
+    .sb-block { padding: 12px 14px 6px; }
+    .sb-label {
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--ink-muted);
+      margin: 0 4px 7px; display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .lesson-select {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--paper-alt);
+      color: var(--ink);
+      padding: 8px 10px;
+      font-family: var(--jp-font);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lesson-nav-row {
+      display: flex; gap: 6px; margin-top: 7px;
+    }
+
+    .progress-box {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+    }
+    .progress-head {
+      display: flex; justify-content: space-between; font-size: 0.76rem;
+      margin-bottom: 5px; color: var(--ink-muted);
+    }
+    .progress-track {
+      height: 7px; background: var(--border); border-radius: 999px; overflow: hidden;
+    }
+    .progress-fill { height: 100%; background: var(--ok); width: 0%; transition: width 0.25s ease; }
+
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+    .nav-btn {
+      width: 100%; text-align: left; background: transparent;
+      border: 1px solid transparent; border-radius: 10px;
+      padding: 8px 10px; cursor: pointer; color: var(--ink);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.88rem; transition: background 0.14s, border-color 0.14s;
+    }
+    .nav-btn:hover { background: var(--paper-alt); }
+    .nav-btn.active {
+      background: var(--accent-soft); border-color: var(--accent);
+      color: var(--accent); font-weight: 600;
+    }
+    .nav-btn-left { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .nav-btn-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-btn-sub { font-size: 0.74rem; color: var(--ink-muted); font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .badge {
+      font-size: 0.7rem; font-weight: 700; padding: 2px 7px;
+      border-radius: 999px; flex-shrink: 0;
+    }
+    .badge-hw { background: var(--hanko); color: #fff; }
+    .badge-count { background: var(--paper-alt); color: var(--ink-muted); border: 1px solid var(--border); }
+    .badge-done { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok); }
+
+    .toc-toggle {
+      width: 100%; background: transparent; border: 1px dashed var(--border-strong);
+      border-radius: 10px; padding: 8px 10px; color: var(--ink-muted);
+      font-size: 0.8rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    }
+    .toc-toggle:hover { background: var(--paper-alt); color: var(--ink); }
+    .toc-list {
+      margin-top: 7px; max-height: 240px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 3px; padding-right: 3px;
+    }
+    .toc-item {
+      font-size: 0.8rem; padding: 6px 8px; border-radius: 8px;
+      color: var(--ink); display: flex; justify-content: space-between; gap: 6px;
+      align-items: center; cursor: pointer; border: 1px solid transparent;
+    }
+    .toc-item:hover { background: var(--paper-alt); }
+    .toc-item.active { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
+    .toc-item-title { display: flex; gap: 6px; min-width: 0; overflow: hidden; }
+    .toc-item-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .toc-num { font-weight: 700; min-width: 22px; color: var(--accent); flex-shrink: 0; }
+
+    .sidebar-footer {
+      margin-top: auto; padding: 12px 14px 16px;
+      border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;
+    }
+    .btn-row { display: flex; gap: 6px; }
+
+    /* Main */
+    .main { display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      padding-top: calc(10px + env(safe-area-inset-top, 0px));
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-width: 0; }
+    .lesson-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--paper); border: 1px solid var(--border);
+      border-radius: 999px; padding: 4px 11px; font-size: 0.84rem;
+      max-width: 100%; overflow: hidden;
+    }
+    .lesson-pill span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .save-status { font-size: 0.76rem; color: var(--ok); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      border-radius: 9px; border: 1px solid var(--border-strong);
+      background: var(--paper); color: var(--ink);
+      padding: 7px 11px; font-size: 0.82rem; font-weight: 500;
+      cursor: pointer; transition: all 0.14s ease; font-family: var(--ui-font);
+      min-height: 34px;
+    }
+    .btn:hover { background: var(--paper-alt); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+    .btn-sm { padding: 5px 9px; font-size: 0.78rem; border-radius: 8px; min-height: 32px; }
+    .btn-toggle.on { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+    .btn-warn { border-color: var(--hint); color: var(--hint); font-weight: 600; }
+    .btn-danger { border-color: var(--err); color: var(--err); font-weight: 600; }
+
+    /* Content */
+    .content {
+      max-width: 900px; width: 100%; margin: 0 auto;
+      padding: 20px 20px calc(70px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .section-card {
+      background: var(--paper); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px 24px;
+      box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+
+    .section-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: flex-start; gap: 12px;
+      padding-bottom: 14px; margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title-group h2 {
+      margin: 0; font-size: 1.28rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .section-subtitle { margin: 5px 0 0; color: var(--ink-muted); font-size: 0.88rem; }
+    .section-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .banner-tip {
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      border-radius: 11px; padding: 10px 14px; margin-bottom: 16px;
+      font-size: 0.85rem;
+    }
+
+    .score-banner {
+      padding: 11px 14px; border-radius: 11px; margin-bottom: 15px;
+      font-weight: 600; font-size: 0.88rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .score-banner.perfect { background: var(--ok-soft); border: 1px solid var(--ok); color: var(--ok); }
+    .score-banner.partial { background: var(--hint-soft); border: 1px solid var(--hint); color: var(--hint); }
+
+    .group-title {
+      margin: 18px 0 10px; font-size: 0.98rem; font-weight: 700; color: var(--accent);
+    }
+    .group-title:first-child { margin-top: 0; }
+
+    .rei-box {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      padding: 10px 14px; border-radius: 11px;
+      background: var(--paper-alt); border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .rei-tag {
+      border: 1.5px solid var(--ink); padding: 1px 8px;
+      font-family: var(--jp-font); font-weight: 700; font-size: 0.88rem; border-radius: 4px;
+    }
+
+    .exercise-list { display: flex; flex-direction: column; gap: 13px; }
+    .ex-item {
+      border: 1px solid var(--border); border-radius: 13px;
+      padding: 14px 16px; background: var(--paper);
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .ex-item:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
+    }
+    .ex-item.is-correct { border-color: var(--ok); background: color-mix(in srgb, var(--ok-soft) 45%, var(--paper)); }
+    .ex-item.is-wrong { border-color: var(--err); background: color-mix(in srgb, var(--err-soft) 45%, var(--paper)); }
+
+    .ex-row { display: flex; gap: 10px; align-items: flex-start; }
+    .ex-num { font-weight: 700; color: var(--accent); min-width: 28px; padding-top: 3px; font-size: 0.92rem; }
+    .ex-body { flex: 1; min-width: 0; }
+
+    .prompt-line { color: var(--ink); margin-bottom: 4px; }
+    .translation-line { font-size: 0.82rem; color: var(--ink-muted); margin: -2px 0 6px; }
+    .answer-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+    /* Circle & Box inputs */
+    .maru-input {
+      width: calc(2.75rem * var(--jp-scale));
+      height: calc(2.75rem * var(--jp-scale));
+      border-radius: 50%;
+      border: 2px dashed var(--accent);
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-family: var(--jp-font);
+      font-size: calc(1.16rem * var(--jp-scale));
+      font-weight: 700; text-align: center; outline: none; padding: 0;
+    }
+    .maru-input.wide { width: auto; min-width: calc(3.6rem * var(--jp-scale)); border-radius: 999px; padding: 0 10px; }
+    .maru-input:focus { border-style: solid; background: var(--paper); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+    .maru-input.filled { border-style: solid; background: var(--paper); }
+
+    .waku-input {
+      min-width: calc(7.5rem * var(--jp-scale));
+      width: calc(9.5rem * var(--jp-scale));
+      max-width: 100%;
+      height: calc(2.45rem * var(--jp-scale));
+      border-radius: 8px;
+      border: 2px solid var(--border-strong);
+      background: var(--paper); color: var(--ink);
+      font-family: var(--jp-font); font-size: calc(1.06rem * var(--jp-scale));
+      font-weight: 600; text-align: center; padding: 0 10px; outline: none;
+    }
+    .waku-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+
+    .sentence-input {
+      width: 100%; max-width: 560px;
+      border: none; border-bottom: 2px solid var(--border-strong);
+      background: var(--paper-alt); border-radius: 8px 8px 0 0;
+      padding: 8px 12px; font-family: var(--jp-font);
+      font-size: calc(1.06rem * var(--jp-scale)); color: var(--ink); outline: none;
+    }
+    .sentence-input:focus { border-bottom-color: var(--accent); background: var(--accent-soft); }
+
+    .correct { border-color: var(--ok) !important; background: var(--ok-soft) !important; color: var(--ok) !important; }
+    .wrong { border-color: var(--err) !important; background: var(--err-soft) !important; color: var(--err) !important; }
+
+    /* Chips */
+    .choices-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; }
+    .choices-label { font-size: 0.75rem; color: var(--ink-muted); margin-right: 2px; }
+    .chip {
+      border: 1px solid var(--border-strong); background: var(--paper-alt); color: var(--ink);
+      border-radius: 999px; padding: 5px 13px; min-height: 34px;
+      font-family: var(--jp-font); font-size: calc(0.96rem * var(--jp-scale));
+      cursor: pointer; transition: all 0.12s ease; user-select: none;
+    }
+    .chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .chip.selected { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+    .chip-action { font-family: var(--ui-font); font-size: 0.76rem; padding: 4px 10px; color: var(--ink-muted); }
+
+    .hint-box {
+      margin-top: 8px; padding: 8px 12px; border-radius: 9px;
+      background: var(--hint-soft);
+      border: 1px solid color-mix(in srgb, var(--hint) 35%, transparent);
+      font-size: 0.83rem;
+    }
+    .feedback-msg { margin-top: 7px; font-size: 0.83rem; font-weight: 500; }
+    .feedback-msg.ok { color: var(--ok); }
+    .feedback-msg.err { color: var(--err); }
+
+    /* Diagrams */
+    .diagrams-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .diagram-card { background: var(--paper-alt); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+    .diagram-card svg { width: 100%; max-width: 230px; height: auto; display: block; margin: 4px auto 0; }
+    .diagram-caption { font-size: 0.78rem; color: var(--ink-muted); margin-top: 5px; }
+
+    /* Dialogue & Vocab & Kanji */
+    .dialogue-block {
+      padding: 13px 15px; border-radius: 12px;
+      background: var(--paper-alt); border: 1px solid var(--border);
+      margin-bottom: 11px;
+    }
+    .dialogue-line { margin-bottom: 6px; }
+    .dialogue-line:last-child { margin-bottom: 0; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+    .vocab-card {
+      background: var(--paper-alt); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 12px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .vocab-jp { font-family: var(--jp-font); font-weight: 700; font-size: calc(1.04rem * var(--jp-scale)); }
+    .vocab-ru { font-size: 0.82rem; color: var(--ink-muted); }
+
+    .kanji-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 9px; }
+    .kanji-card {
+      background: var(--paper-alt); border: 1px solid var(--border);
+      border-radius: 11px; padding: 10px 12px; display: flex; gap: 11px; align-items: center;
+    }
+    .kanji-char {
+      font-family: var(--jp-font); font-size: 2rem; font-weight: 700;
+      color: var(--accent); line-height: 1; min-width: 38px; text-align: center;
+    }
+    .kanji-meta { min-width: 0; }
+    .kanji-read { font-family: var(--jp-font); font-size: 0.84rem; font-weight: 600; }
+    .kanji-mean { font-size: 0.78rem; color: var(--ink-muted); }
+
+    .notes-area {
+      width: 100%; min-height: 95px; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--paper-alt); color: var(--ink);
+      padding: 11px; font-family: var(--jp-font); font-size: 0.94rem; resize: vertical;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 20, 28, 0.55);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--paper); border: 1px solid var(--border); border-radius: 16px;
+      max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto;
+      padding: 20px 22px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal h3 { margin: 0 0 6px; }
+    .form-field { margin-bottom: 12px; }
+    .form-field label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%; border: 1px solid var(--border-strong); border-radius: 9px;
+      background: var(--paper-alt); color: var(--ink); padding: 8px 10px;
+      font-family: var(--ui-font); font-size: 0.88rem;
+    }
+    .form-field textarea { font-family: var(--jp-font); min-height: 115px; resize: vertical; }
+
+    .toast {
+      position: fixed; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); right: 18px;
+      background: var(--ink); color: var(--paper); padding: 10px 15px;
+      border-radius: 10px; font-size: 0.84rem; opacity: 0; transform: translateY(10px);
+      pointer-events: none; transition: all 0.2s ease; z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .mobile-menu-btn, .mobile-close-btn { display: none; }
+    .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 50; }
+    .sidebar-backdrop.open { display: block; }
+
+    @media (max-width: 860px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed; left: -315px; top: 0; width: 300px; z-index: 60;
+        transition: left 0.22s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+      }
+      .sidebar.open { left: 0; }
+      .mobile-menu-btn, .mobile-close-btn { display: inline-flex; }
+      .topbar { padding: 9px 12px; padding-top: calc(9px + env(safe-area-inset-top, 0px)); }
+      .content { padding: 14px 12px calc(70px + env(safe-area-inset-bottom, 0px)); }
+      .section-card { padding: 16px 14px; border-radius: 14px; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .sidebar, .topbar, .choices-bar, .section-actions, .banner-tip, .toast, .modal-backdrop, .notes-card, .sidebar-backdrop { display: none !important; }
+      .app-shell { display: block; }
+      .content { max-width: 100%; padding: 0; }
+      .section-card { border: none; box-shadow: none; padding: 0; }
+      .ex-item { break-inside: avoid; border: 1px solid #ccc; }
+      .maru-input, .waku-input, .sentence-input { background: #fff !important; color: #000 !important; border-color: #222 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-left">
+          <div class="brand-stamp">初歩</div>
+          <div class="brand-text">
+            <h1>日本語初歩</h1>
+            <p>Все 34 урока · Офлайн PWA</p>
+          </div>
+        </div>
+        <button class="btn btn-sm mobile-close-btn" id="close-sidebar-btn" type="button">✕</button>
+      </div>
+
+      <!-- Lesson Picker -->
+      <div class="sb-block">
+        <div class="sb-label">
+          <span>Выбор урока</span>
+          <span id="overall-pct">0%</span>
+        </div>
+        <select id="lesson-select" class="lesson-select" aria-label="Выбор урока"></select>
+        <div class="lesson-nav-row">
+          <button class="btn btn-sm" style="flex:1;" id="prev-lesson-btn" type="button">← Пред.</button>
+          <button class="btn btn-sm" style="flex:1;" id="next-lesson-btn" type="button">След. →</button>
+        </div>
+        <div class="progress-box">
+          <div class="progress-head">
+            <span id="lesson-prog-label">Урок 1</span>
+            <strong id="lesson-prog-count">0 / 0</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="lesson-prog-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Lesson Sections -->
+      <div class="sb-block">
+        <div class="sb-label"><span>Разделы урока</span></div>
+        <div class="nav-list" id="section-nav"></div>
+      </div>
+
+      <!-- Global tools -->
+      <div class="sb-block">
+        <div class="sb-label"><span>Весь учебник</span></div>
+        <div class="nav-list">
+          <button class="nav-btn" id="global-dict-btn" type="button">
+            <span class="nav-btn-left">
+              <span class="nav-btn-title">🔎 Поиск по словарю и кандзи</span>
+              <span class="nav-btn-sub" id="global-dict-sub">Все 34 урока</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Custom Homeworks -->
+      <div class="sb-block" id="custom-section-wrap" style="display:none;">
+        <div class="sb-label"><span>Мои домашки</span></div>
+        <div class="nav-list" id="custom-nav"></div>
+      </div>
+
+      <div class="sb-block">
+        <button class="btn btn-primary" style="width:100%;" id="open-builder-btn" type="button">
+          ＋ Добавить свою домашку
+        </button>
+      </div>
+
+      <!-- All 34 lessons list -->
+      <div class="sb-block">
+        <button class="toc-toggle" id="toc-toggle" type="button">
+          <span>📚 Все 34 урока (прогресс)</span>
+          <span id="toc-arrow">▾</span>
+        </button>
+        <div class="toc-list" id="toc-list" style="display:none;"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="btn-row">
+          <button class="btn btn-sm" style="flex:1;" id="export-btn" type="button">⬇ Бэкап</button>
+          <button class="btn btn-sm" style="flex:1;" id="import-btn" type="button">⬆ Импорт</button>
+          <input type="file" id="import-file" accept=".json" style="display:none;" />
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="btn btn-sm mobile-menu-btn" id="mobile-menu-btn" type="button">☰ Уроки</button>
+          <div class="lesson-pill" id="topbar-lesson-pill"></div>
+          <span class="save-status" id="save-status">● Сохранено</span>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-sm btn-toggle" id="romaji-toggle" type="button" title="Латиница (ha, mo, gakusei) → хирагана">⌨️ Ромадзи: ВЫКЛ</button>
+          <button class="btn btn-sm btn-toggle" id="trans-toggle" type="button">🇷🇺 Перевод: ВЫКЛ</button>
+          <button class="btn btn-sm" id="font-dec" type="button">A−</button>
+          <button class="btn btn-sm" id="font-inc" type="button">A+</button>
+          <button class="btn btn-sm" id="theme-toggle" type="button">🌙</button>
+          <button class="btn btn-sm" id="print-btn" type="button">🖨 PDF</button>
+        </div>
+      </header>
+
+      <main class="content" id="main-content"></main>
+    </div>
+  </div>
+
+  <!-- BUILDER MODAL -->
+  <div class="modal-backdrop" id="builder-modal">
+    <div class="modal">
+      <h3>＋ Добавить свою домашку</h3>
+      <p style="margin:0 0 12px; font-size:0.84rem; color:var(--ink-muted);">Создай дополнительный тренажёр к любому уроку — сохранится в памяти устройства.</p>
+      <div class="form-field">
+        <label for="b-lesson">Урок</label>
+        <select id="b-lesson"></select>
+      </div>
+      <div class="form-field">
+        <label for="b-title">Название</label>
+        <input id="b-title" type="text" placeholder="Например: Доп. тренировка частиц" />
+      </div>
+      <div class="form-field">
+        <label for="b-type">Тип</label>
+        <select id="b-type">
+          <option value="circle">まるうめ — кружки ○</option>
+          <option value="box">わくうめ — рамки □</option>
+          <option value="rewrite">Перевод / перефразирование</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="b-choices">Кнопки быстрого выбора (через запятую)</label>
+        <input id="b-choices" type="text" value="は, も, の, か, が, に, を, で" />
+      </div>
+      <div class="form-field">
+        <label for="b-lines">Строки (по одной на строку)</label>
+        <textarea id="b-lines" placeholder="Для ○ / □ пиши ответ в скобках ():
+これは わたし(の) ほんです。
+あれ(も) つくえですか。
+
+Для фраз — вопрос | ответ:
+これは ほんです。 | これは ほんでは ありません。"></textarea>
+      </div>
+      <p id="builder-err" style="display:none; color:var(--err); font-size:0.82rem; margin:0 0 10px;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn" id="close-builder-btn" type="button">Отмена</button>
+        <button class="btn btn-primary" id="save-builder-btn" type="button">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COPY MODAL -->
+  <div class="modal-backdrop" id="copy-modal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0;">📋 Готовый текст домашки</h3>
+        <button class="btn btn-sm" id="close-copy-modal" type="button">✕</button>
+      </div>
+      <textarea id="copy-textarea" rows="10" readonly style="width:100%; border:1px solid var(--border-strong); border-radius:9px; background:var(--paper-alt); color:var(--ink); padding:10px; font-family:var(--jp-font); font-size:0.9rem;"></textarea>
+      <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+        <button class="btn btn-primary btn-sm" id="copy-select-btn" type="button">Скопировать</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./lessons-data.js"></script>
+  <script>
+    const ALL_LESSONS = window.ALL_LESSONS || [];
+
+    // =========================================================
+    // STATE & PERSISTENCE
+    // =========================================================
+    const STORAGE_KEY = "nihongo_shoho_full34_v1";
+    const LEGACY_KEYS = ["nihongo_shoho_workbook_v1", "nihongo_shoho_artifact_v1"];
+    const defaultState = {
+      activeLessonNum: 1,
+      activeView: "section", // "section" | "honbun" | "vocab" | "global-dict" | "custom"
+      activeSectionId: "l1-maruume",
+      answers: {},
+      checked: {},
+      revealedHints: {},
+      notes: {},
+      customSections: [],
+      settings: { romaji: false, showTranslation: false, theme: "light", jpScale: 1 }
+    };
+
+    let pendingConfirm = null;
+    let focusedBlankKey = null;
+    let dictTab = "vocab";
+    let dictQuery = "";
+    let state = loadState();
+
+    function loadState() {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          // Migrate Lesson 1 answers from v1 if present
+          for (const k of LEGACY_KEYS) {
+            const old = localStorage.getItem(k);
+            if (old) {
+              const p = JSON.parse(old);
+              const migrated = structuredClone(defaultState);
+              migrated.answers = p.answers || {};
+              migrated.notes = p.notes || {};
+              migrated.customSections = p.customSections || [];
+              migrated.settings = { ...defaultState.settings, ...(p.settings || {}) };
+              return migrated;
+            }
+          }
+          return structuredClone(defaultState);
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          settings: { ...defaultState.settings, ...(parsed.settings || {}) }
+        };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const el = document.getElementById("save-status");
+        if (el) el.textContent = "● Сохранено";
+      } catch {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2300);
+    }
+
+    // =========================================================
+    // ROMAJI & NORMALIZATION
+    // =========================================================
+    const ROMAJI_TABLE = [
+      ["kya","きゃ"],["kyu","きゅ"],["kyo","きょ"],["sha","しゃ"],["shu","しゅ"],["sho","しょ"],
+      ["cha","ちゃ"],["chu","ちゅ"],["cho","ちょ"],["nya","にゃ"],["nyu","にゅ"],["nyo","にょ"],
+      ["hya","ひゃ"],["hyu","ひゅ"],["hyo","ひょ"],["mya","みゃ"],["myu","みゅ"],["myo","みょ"],
+      ["rya","りゃ"],["ryu","りゅ"],["ryo","りょ"],["gya","ぎゃ"],["gyu","ぎゅ"],["gyo","ぎょ"],
+      ["ja","じゃ"],["ju","じゅ"],["jo","じょ"],["bya","びゃ"],["byu","びゅ"],["byo","びょ"],
+      ["pya","ぴゃ"],["pyu","ぴゅ"],["pyo","ぴょ"],["shi","し"],["chi","ち"],["tsu","つ"],["fu","ふ"],
+      ["ka","か"],["ki","き"],["ku","く"],["ke","け"],["ko","こ"],["sa","さ"],["su","す"],["se","せ"],["so","そ"],
+      ["ta","た"],["te","て"],["to","と"],["na","な"],["ni","に"],["nu","ぬ"],["ne","ね"],["no","の"],
+      ["ha","は"],["hi","ひ"],["he","へ"],["ho","ほ"],["ma","ま"],["mi","み"],["mu","む"],["me","め"],["mo","も"],
+      ["ya","や"],["yu","ゆ"],["yo","よ"],["ra","ら"],["ri","り"],["ru","る"],["re","れ"],["ro","ろ"],
+      ["wa","わ"],["wo","を"],["nn","ん"],["ga","が"],["gi","ぎ"],["gu","ぐ"],["ge","げ"],["go","ご"],
+      ["za","ざ"],["ji","じ"],["zu","ず"],["ze","ぜ"],["zo","ぞ"],["da","だ"],["de","で"],["do","ど"],
+      ["ba","ば"],["bi","び"],["bu","ぶ"],["be","べ"],["bo","ぼ"],["pa","ぱ"],["pi","ぴ"],["pu","ぷ"],["pe","ぺ"],["po","ぽ"],
+      ["a","あ"],["i","い"],["u","う"],["e","え"],["o","お"]
+    ];
+
+    function convertRomaji(str, isParticle) {
+      let s = str;
+      if (isParticle && /^wa$/i.test(s.trim())) return "は";
+      s = s.replace(/([kstpgdbzrfchmj])\1/gi, (m, c) => "っ" + c.toLowerCase());
+      s = s.replace(/n(?=[bcdfghjklmpqrstvwxz\s。、,\.])/gi, "ん");
+      for (const [rom, kana] of ROMAJI_TABLE) {
+        s = s.replace(new RegExp(rom, "gi"), kana);
+      }
+      return s;
+    }
+
+    function normalizeJp(str) {
+      return (str || "")
+        .replace(/[\s　]+/g, "")
+        .replace(/[、，,。\.？！?!「」『』（）()]/g, "")
+        .trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================
+    // LESSON & PROGRESS HELPERS
+    // =========================================================
+    function getLesson(num) {
+      return ALL_LESSONS.find(l => l.number === num) || ALL_LESSONS[0];
+    }
+
+    function blankKey(item, blankIdx) {
+      return (item.blanks && item.blanks.length === 1) ? item.id : `${item.id}__${blankIdx}`;
+    }
+
+    function getExerciseUnits(ex) {
+      const units = [];
+      (ex.groups || []).forEach(g => {
+        (g.items || []).forEach(it => {
+          if (ex.type === "blanks") {
+            (it.blanks || []).forEach((bl, bi) => {
+              units.push({
+                key: blankKey(it, bi),
+                answers: bl.answers || [],
+                displayAnswer: bl.displayAnswer || (bl.answers && bl.answers[0]) || "",
+                freeResponse: !!bl.freeResponse || !(bl.answers && bl.answers.length)
+              });
+            });
+          } else {
+            units.push({
+              key: it.id,
+              answers: it.answers || [],
+              displayAnswer: it.displayAnswer || (it.answers && it.answers[0]) || "",
+              freeResponse: !!it.freeResponse || !(it.answers && it.answers.length)
+            });
+          }
+        });
+      });
+      return units;
+    }
+
+    function getExerciseStats(ex) {
+      const units = getExerciseUnits(ex);
+      const filled = units.filter(u => (state.answers[u.key] || "").trim().length > 0).length;
+      return { filled, total: units.length };
+    }
+
+    function getLessonStats(lesson) {
+      let filled = 0, total = 0;
+      (lesson.exercises || []).forEach(ex => {
+        const s = getExerciseStats(ex);
+        filled += s.filled;
+        total += s.total;
+      });
+      return { filled, total };
+    }
+
+    function getOverallStats() {
+      let filled = 0, total = 0;
+      ALL_LESSONS.forEach(l => {
+        const s = getLessonStats(l);
+        filled += s.filled;
+        total += s.total;
+      });
+      return { filled, total };
+    }
+
+    function checkUnit(unit, val) {
+      const clean = normalizeJp(val);
+      if (!clean) return null;
+      if (unit.freeResponse || !unit.answers.length) return true;
+      return unit.answers.some(a => normalizeJp(a) === clean);
+    }
+
+    function renderL1Diagrams() {
+      const stickPerson = (x, y, label, small = false) => {
+        if (small) {
+          return `<g transform="translate(${x},${y})">
+            <circle cx="0" cy="-14" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M-8,-15 L-5,-13 M8,-15 L5,-13" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M-6,-8 L6,-8 L9,7 L-9,7 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M-6,-5 L-11,2 M6,-5 L11,2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M-3,7 L-3,16 M3,7 L3,16" stroke="currentColor" stroke-width="1.5"/>
+            <text x="0" y="30" text-anchor="middle" font-size="12" fill="var(--hanko)" font-weight="700" font-family="var(--jp-font)">${label}</text>
+          </g>`;
+        }
+        return `<g transform="translate(${x},${y})">
+          <circle cx="0" cy="-22" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <line x1="0" y1="-15" x2="0" y2="5" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M-9,-6 L0,-12 L9,-6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M-7,19 L0,5 L7,19" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <text x="0" y="35" text-anchor="middle" font-size="12" fill="var(--accent)" font-weight="700" font-family="var(--jp-font)">${label}</text>
+        </g>`;
+      };
+      const mk = (num, rx, ry, dashed, cap) => `
+        <div class="diagram-card">
+          <div style="font-weight:700; color:var(--accent);">${num}</div>
+          <svg viewBox="0 0 240 142" role="img" aria-label="${cap}">
+            <ellipse cx="120" cy="56" rx="82" ry="32" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.65"/>
+            <line x1="120" y1="24" x2="120" y2="88" stroke="currentColor" stroke-width="1.4" ${dashed ? 'stroke-dasharray="5 4"' : ''} opacity="0.65"/>
+            ${stickPerson(42, 46, "あなた")}
+            ${stickPerson(198, 46, "わたし")}
+            ${stickPerson(rx, ry, "ラタナー", true)}
+          </svg>
+          <div class="diagram-caption">${cap}</div>
+        </div>`;
+      return `<div class="diagrams-grid">
+        ${mk("①", 152, 58, false, "Рядом с わたし (со мной)")}
+        ${mk("②", 88, 58, false, "Рядом с あなた (с тобой)")}
+        ${mk("③", 84, 108, true, "Далеко от обоих")}
+      </div>`;
+    }
+
+    // =========================================================
+    // RENDERING
+    // =========================================================
+    function applySettings() {
+      document.documentElement.setAttribute("data-theme", state.settings.theme);
+      document.documentElement.style.setProperty("--jp-scale", state.settings.jpScale);
+
+      const romBtn = document.getElementById("romaji-toggle");
+      romBtn.classList.toggle("on", state.settings.romaji);
+      romBtn.textContent = `⌨️ Ромадзи: ${state.settings.romaji ? "ВКЛ" : "ВЫКЛ"}`;
+
+      const trBtn = document.getElementById("trans-toggle");
+      trBtn.classList.toggle("on", state.settings.showTranslation);
+      trBtn.textContent = `🇷🇺 Перевод: ${state.settings.showTranslation ? "ВКЛ" : "ВЫКЛ"}`;
+
+      document.getElementById("theme-toggle").textContent = state.settings.theme === "dark" ? "☀️" : "🌙";
+    }
+
+    function selectLesson(num, firstEx = true) {
+      const lesson = getLesson(num);
+      state.activeLessonNum = lesson.number;
+      if (firstEx) {
+        state.activeView = "section";
+        state.activeSectionId = (lesson.exercises && lesson.exercises[0]) ? lesson.exercises[0].id : "honbun";
+      }
+      pendingConfirm = null;
+      saveState();
+      renderAll();
+    }
+
+    function renderSidebar() {
+      const lesson = getLesson(state.activeLessonNum);
+
+      // Populate lesson dropdown once or update selected
+      const sel = document.getElementById("lesson-select");
+      if (sel.options.length !== ALL_LESSONS.length) {
+        sel.innerHTML = ALL_LESSONS.map(l => `<option value="${l.number}">Урок ${l.number}: ${escapeHtml(l.title)}</option>`).join("");
+      }
+      sel.value = String(lesson.number);
+
+      document.getElementById("prev-lesson-btn").disabled = lesson.number <= 1;
+      document.getElementById("next-lesson-btn").disabled = lesson.number >= ALL_LESSONS.length;
+
+      // Lesson progress
+      const ls = getLessonStats(lesson);
+      const lpct = ls.total ? Math.round((ls.filled / ls.total) * 100) : 0;
+      document.getElementById("lesson-prog-label").textContent = `Урок ${lesson.number}`;
+      document.getElementById("lesson-prog-count").textContent = `${ls.filled} / ${ls.total} (${lpct}%)`;
+      document.getElementById("lesson-prog-bar").style.width = `${lpct}%`;
+
+      const ov = getOverallStats();
+      const opct = ov.total ? Math.round((ov.filled / ov.total) * 100) : 0;
+      document.getElementById("overall-pct").textContent = `Всего ${opct}%`;
+
+      // Topbar pill
+      document.getElementById("topbar-lesson-pill").innerHTML =
+        `<strong>第${lesson.number}課</strong><span class="jp-sm">${escapeHtml(lesson.title)}</span>`;
+
+      // Section nav
+      const nav = document.getElementById("section-nav");
+      nav.innerHTML = "";
+
+      (lesson.exercises || []).forEach(ex => {
+        const st = getExerciseStats(ex);
+        const active = state.activeView === "section" && state.activeSectionId === ex.id;
+        let badge = "";
+        if (ex.isHomework) {
+          badge = st.filled === st.total && st.total > 0
+            ? `<span class="badge badge-done">✓ ${st.filled}/${st.total}</span>`
+            : `<span class="badge badge-hw">ДЗ ${st.filled}/${st.total}</span>`;
+        } else {
+          badge = st.filled === st.total && st.total > 0
+            ? `<span class="badge badge-done">✓ ${st.filled}/${st.total}</span>`
+            : `<span class="badge badge-count">${st.filled}/${st.total}</span>`;
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-btn" + (active ? " active" : "");
+        btn.innerHTML = `
+          <span class="nav-btn-left">
+            <span class="nav-btn-title jp-sm">${escapeHtml(ex.title)}</span>
+            <span class="nav-btn-sub">${escapeHtml(ex.subtitle || "")}</span>
+          </span>
+          ${badge}
+        `;
+        btn.onclick = () => {
+          state.activeView = "section";
+          state.activeSectionId = ex.id;
+          pendingConfirm = null;
+          saveState();
+          renderAll();
+          closeMobileSidebar();
+        };
+        nav.appendChild(btn);
+      });
+
+      // Reference & Vocab buttons for active lesson
+      const mkSpecial = (view, title, sub, badgeTxt) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "nav-btn" + (state.activeView === view ? " active" : "");
+        b.innerHTML = `
+          <span class="nav-btn-left">
+            <span class="nav-btn-title jp-sm">${title}</span>
+            <span class="nav-btn-sub">${sub}</span>
+          </span>
+          ${badgeTxt ? `<span class="badge badge-count">${badgeTxt}</span>` : ""}
+        `;
+        b.onclick = () => {
+          state.activeView = view;
+          pendingConfirm = null;
+          saveState();
+          renderAll();
+          closeMobileSidebar();
+        };
+        return b;
+      };
+
+      const vCount = (lesson.vocab || []).reduce((acc, g) => acc + (g.words || []).length, 0);
+      const kCount = (lesson.kanji || []).length;
+      nav.appendChild(mkSpecial("honbun", "📖 本文・ぶんのかた", `Текст и модели урока ${lesson.number}`, ""));
+      nav.appendChild(mkSpecial("vocab", kCount ? "📚 ことば・漢字" : "📚 あたらしい ことば", kCount ? `${vCount} слов · ${kCount} кандзи` : `${vCount} слов`, String(vCount)));
+
+      // Global dict active state
+      const gBtn = document.getElementById("global-dict-btn");
+      gBtn.classList.toggle("active", state.activeView === "global-dict");
+      const totalV = ALL_LESSONS.reduce((a, l) => a + (l.vocab || []).reduce((b, g) => b + (g.words || []).length, 0), 0);
+      const totalK = ALL_LESSONS.reduce((a, l) => a + (l.kanji || []).length, 0);
+      document.getElementById("global-dict-sub").textContent = `${totalV} слов · ${totalK} кандзи`;
+
+      // Custom sections
+      const cWrap = document.getElementById("custom-section-wrap");
+      const cNav = document.getElementById("custom-nav");
+      if (state.customSections.length) {
+        cWrap.style.display = "block";
+        cNav.innerHTML = "";
+        state.customSections.forEach(cs => {
+          const st = getExerciseStats(cs);
+          const active = state.activeView === "custom" && state.activeSectionId === cs.id;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "nav-btn" + (active ? " active" : "");
+          b.innerHTML = `
+            <span class="nav-btn-left">
+              <span class="nav-btn-title">${escapeHtml(cs.title)}</span>
+              <span class="nav-btn-sub">Урок ${cs.lessonNum}</span>
+            </span>
+            <span class="badge ${st.filled === st.total && st.total ? 'badge-done' : 'badge-count'}">${st.filled}/${st.total}</span>
+          `;
+          b.onclick = () => {
+            state.activeView = "custom";
+            state.activeSectionId = cs.id;
+            pendingConfirm = null;
+            saveState();
+            renderAll();
+            closeMobileSidebar();
+          };
+          cNav.appendChild(b);
+        });
+      } else {
+        cWrap.style.display = "none";
+      }
+
+      // Full 34-lesson TOC
+      const tocList = document.getElementById("toc-list");
+      tocList.innerHTML = ALL_LESSONS.map(l => {
+        const s = getLessonStats(l);
+        const cls = s.filled === s.total && s.total > 0 ? "badge-done" : "badge-count";
+        return `
+          <div class="toc-item ${l.number === lesson.number ? 'active' : ''}" data-jump-lesson="${l.number}">
+            <span class="toc-item-title">
+              <span class="toc-num">${l.number}.</span>
+              <span class="toc-item-text jp-sm" style="font-size:0.8rem;">${escapeHtml(l.title)}</span>
+            </span>
+            <span class="badge ${cls}">${s.filled}/${s.total}</span>
+          </div>
+        `;
+      }).join("");
+      tocList.querySelectorAll("[data-jump-lesson]").forEach(el => {
+        el.onclick = () => {
+          selectLesson(Number(el.dataset.jumpLesson), true);
+          closeMobileSidebar();
+        };
+      });
+    }
+
+    function renderScoreBanner(ex) {
+      if (!state.checked[ex.id]) return "";
+      const units = getExerciseUnits(ex);
+      let ok = 0;
+      units.forEach(u => {
+        const val = state.answers[u.key] || "";
+        if (val.trim() && checkUnit(u, val)) ok++;
+      });
+      const perfect = ok === units.length && units.length > 0;
+      return `
+        <div class="score-banner ${perfect ? 'perfect' : 'partial'}">
+          <span>${perfect ? "🎉 Отлично! Все ответы верные!" : `Результат проверки: ${ok} из ${units.length}`}</span>
+          <button type="button" class="btn btn-sm" data-action="hide-check">Скрыть</button>
+        </div>
+      `;
+    }
+
+    function renderExerciseHeader(ex, isCustom = false) {
+      const cShow = pendingConfirm === "show-answers";
+      const cReset = pendingConfirm === "reset";
+      const cDel = pendingConfirm === "delete-custom";
+      return `
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2>
+              <span class="jp" style="font-size:calc(1.28rem * var(--jp-scale)); line-height:1.3;">${escapeHtml(ex.title)}</span>
+              ${ex.isHomework ? '<span class="badge badge-hw">Твоя домашка</span>' : ''}
+              ${ex.pageRef ? `<span class="badge badge-count">${escapeHtml(ex.pageRef)}</span>` : ''}
+            </h2>
+            ${ex.description ? `<p class="section-subtitle">${escapeHtml(ex.description)}</p>` : ''}
+          </div>
+          <div class="section-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-action="check">✓ Проверить</button>
+            <button type="button" class="btn btn-sm" data-action="copy">📋 Скопировать</button>
+            <button type="button" class="btn btn-sm ${cShow ? 'btn-warn' : ''}" data-action="show-answers">${cShow ? 'Точно показать?' : '👁 Ответы'}</button>
+            <button type="button" class="btn btn-sm ${cReset ? 'btn-danger' : ''}" data-action="reset">${cReset ? 'Точно очистить?' : '↺ Очистить'}</button>
+            ${isCustom ? `<button type="button" class="btn btn-sm btn-danger" data-action="delete-custom">${cDel ? 'Точно удалить?' : '🗑 Удалить'}</button>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNotesCard(key) {
+      return `
+        <div class="section-card notes-card">
+          <h3 style="margin:0 0 8px; font-size:0.95rem;">📝 Мои заметки</h3>
+          <textarea class="notes-area" data-note-for="${key}" placeholder="Вопросы к преподавателю, правила, заметки...">${escapeHtml(state.notes[key] || "")}</textarea>
+        </div>
+      `;
+    }
+
+    function renderBlanksExercise(ex, isCustom = false) {
+      const checked = !!state.checked[ex.id];
+      const showTr = state.settings.showTranslation;
+      const isCircle = (ex.blankStyle || "circle") === "circle";
+      const choices = ex.choices || [];
+
+      const groupsHtml = (ex.groups || []).map(grp => {
+        const itemsHtml = (grp.items || []).map(it => {
+          const blanks = it.blanks || [];
+          const keys = blanks.map((_, bi) => blankKey(it, bi));
+          const results = blanks.map((bl, bi) => {
+            if (!checked) return null;
+            const unit = { key: keys[bi], answers: bl.answers || [], freeResponse: !!bl.freeResponse || !(bl.answers && bl.answers.length) };
+            return checkUnit(unit, state.answers[keys[bi]] || "");
+          });
+          const allOk = checked && results.length && results.every(r => r === true);
+          const anyWrong = checked && results.some(r => r === false);
+          const hintOpen = !!state.revealedHints[it.id];
+
+          // Build template with inputs
+          const parts = String(it.template || "").split(/(\{\{\d+\}\})/g);
+          const lineHtml = parts.map(part => {
+            const m = part.match(/^\{\{(\d+)\}\}$/);
+            if (!m) return `<span>${escapeHtml(part)}</span>`;
+            const bi = Number(m[1]);
+            const bl = blanks[bi] || { answers: [] };
+            const k = blankKey(it, bi);
+            const val = state.answers[k] || "";
+            const res = results[bi];
+            const stCls = res === true ? "correct" : (res === false ? "wrong" : "");
+            const ansLen = Math.max(...(bl.answers || [""]).map(a => a.length), val.length);
+            const cls = isCircle
+              ? `maru-input ${ansLen > 2 ? 'wide' : ''} ${val ? 'filled' : ''} ${stCls}`
+              : `waku-input ${stCls}`;
+            return `<input type="text" class="${cls}" data-key="${k}" data-item-id="${it.id}" data-particle="${isCircle && ansLen <= 2 ? '1' : '0'}" value="${escapeHtml(val)}" placeholder="${isCircle ? '' : '□'}" autocomplete="off" spellcheck="false" />`;
+          }).join("");
+
+          const itemChoices = it.choices || grp.choices || choices;
+          const hints = blanks.map((b, i) => b.hint ? (blanks.length > 1 ? `(${i+1}) ${b.hint}` : b.hint) : "").filter(Boolean);
+          const modelAns = blanks.map(b => b.displayAnswer || (b.answers && b.answers[0]) || "").filter(Boolean).join(" / ");
+
+          return `
+            <div class="ex-item ${allOk ? 'is-correct' : (anyWrong ? 'is-wrong' : '')}">
+              <div class="ex-row">
+                <div class="ex-num">${escapeHtml(it.num || "")}</div>
+                <div class="ex-body">
+                  ${it.prompt ? `<div class="prompt-line jp">${escapeHtml(it.prompt)}</div>` : ""}
+                  ${showTr && it.promptRu ? `<div class="translation-line">${escapeHtml(it.promptRu)}</div>` : ""}
+                  <div class="answer-line jp">${lineHtml}</div>
+                  ${showTr && it.templateRu ? `<div class="translation-line">${escapeHtml(it.templateRu)}</div>` : ""}
+                  <div class="choices-bar">
+                    ${itemChoices.length ? `<span class="choices-label">Выбрать:</span>` : ""}
+                    ${itemChoices.map(ch => {
+                      const sel = keys.length === 1 && normalizeJp(state.answers[keys[0]] || "") === normalizeJp(ch);
+                      return `<button type="button" class="chip ${sel ? 'selected' : ''}" data-pick-item="${it.id}" data-keys="${keys.join(',')}" data-val="${escapeHtml(ch)}">${escapeHtml(ch)}</button>`;
+                    }).join("")}
+                    ${hints.length ? `<button type="button" class="chip chip-action" data-hint-for="${it.id}">💡 Подсказка</button>` : ""}
+                  </div>
+                  ${hintOpen && hints.length ? `<div class="hint-box">💡 ${escapeHtml(hints.join(" · "))}</div>` : ""}
+                  ${checked && anyWrong ? `<div class="feedback-msg err">Попробуй ещё раз${hints.length ? ' (нажми «Подсказка»)' : (modelAns ? ` · ответ: ${escapeHtml(modelAns)}` : '')}.</div>` : ""}
+                  ${checked && allOk ? `<div class="feedback-msg ok">✓ Верно!</div>` : ""}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          ${grp.label ? `<div class="group-title">${escapeHtml(grp.label)}</div>` : ""}
+          ${grp.example ? `<div class="rei-box jp"><span class="rei-tag">れい</span><span>${escapeHtml(grp.example)}</span></div>` : ""}
+          <div class="exercise-list">${itemsHtml}</div>
+        `;
+      }).join("");
+
+      return `
+        <div class="section-card">
+          ${renderExerciseHeader(ex, isCustom)}
+          ${renderScoreBanner(ex)}
+          ${ex.diagramType === "l1-kosoa" ? renderL1Diagrams() : ""}
+          ${groupsHtml}
+        </div>
+        ${renderNotesCard(ex.id)}
+      `;
+    }
+
+    function renderRewriteExercise(ex, isCustom = false) {
+      const checked = !!state.checked[ex.id];
+      const showTr = state.settings.showTranslation;
+
+      const groupsHtml = (ex.groups || []).map(grp => {
+        const chips = grp.quickChips || ex.choices || [];
+        const itemsHtml = (grp.items || []).map(it => {
+          const val = state.answers[it.id] || "";
+          const unit = { key: it.id, answers: it.answers || [], freeResponse: !!it.freeResponse || !(it.answers && it.answers.length) };
+          const res = checked ? checkUnit(unit, val) : null;
+          const stCls = res === true ? "correct" : (res === false ? "wrong" : "");
+          const hintOpen = !!state.revealedHints[it.id];
+
+          return `
+            <div class="ex-item ${res === true ? 'is-correct' : (res === false ? 'is-wrong' : '')}">
+              <div class="ex-row">
+                <div class="ex-num">${escapeHtml(it.num || "")}</div>
+                <div class="ex-body">
+                  ${it.prompt ? `<div class="prompt-line jp">${escapeHtml(it.prompt)}</div>` : ""}
+                  ${showTr && it.promptRu ? `<div class="translation-line">${escapeHtml(it.promptRu)}</div>` : ""}
+                  <div class="answer-line jp">
+                    ${it.prefix ? `<span>${escapeHtml(it.prefix)}</span>` : `<span style="color:var(--accent); font-weight:700;">→</span>`}
+                    <input type="text" class="sentence-input ${stCls}" data-key="${it.id}" value="${escapeHtml(val)}" placeholder="Напиши ответ..." autocomplete="off" spellcheck="false" />
+                    ${it.suffix ? `<span>${escapeHtml(it.suffix)}</span>` : ""}
+                  </div>
+                  <div class="choices-bar">
+                    ${it.prompt && !it.prefix ? `<button type="button" class="chip chip-action" data-copy-prompt="${it.id}" data-prompt="${escapeHtml(it.prompt)}">⤴ Вставить фразу</button>` : ""}
+                    ${chips.map(ch => `<button type="button" class="chip" data-append-for="${it.id}" data-val="${escapeHtml(ch)}">${escapeHtml(ch)}</button>`).join("")}
+                    ${it.hint ? `<button type="button" class="chip chip-action" data-hint-for="${it.id}">💡</button>` : ""}
+                  </div>
+                  ${hintOpen && it.hint ? `<div class="hint-box">💡 ${escapeHtml(it.hint)}</div>` : ""}
+                  ${checked && res === false ? `<div class="feedback-msg err">Образец: ${escapeHtml(it.displayAnswer || (it.answers && it.answers[0]) || "")}</div>` : ""}
+                  ${checked && res === true ? `<div class="feedback-msg ok">${unit.freeResponse && it.displayAnswer ? `✓ Записано! (${escapeHtml(it.displayAnswer)})` : "✓ Верно!"}</div>` : ""}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          ${grp.label ? `<div class="group-title">${escapeHtml(grp.label)}</div>` : ""}
+          ${grp.example ? `<div class="rei-box jp"><span class="rei-tag">れい</span><span>${escapeHtml(grp.example)}</span></div>` : ""}
+          <div class="exercise-list">${itemsHtml}</div>
+        `;
+      }).join("");
+
+      return `
+        <div class="section-card">
+          ${renderExerciseHeader(ex, isCustom)}
+          ${renderScoreBanner(ex)}
+          ${groupsHtml}
+        </div>
+        ${renderNotesCard(ex.id)}
+      `;
+    }
+
+    function renderHonbunView(lesson) {
+      const showTr = state.settings.showTranslation;
+      const dialoguesHtml = (lesson.honbun || []).map(blk => `
+        <div class="dialogue-block">
+          ${blk.map(l => `
+            <div class="dialogue-line">
+              <div class="jp">${escapeHtml(l.jp)}</div>
+              ${showTr && l.ru ? `<div class="translation-line" style="margin-top:0;">${escapeHtml(l.ru)}</div>` : ""}
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+
+      const patternsHtml = (lesson.bunnokata || []).map(p => `
+        <div class="dialogue-block">
+          <div style="font-weight:700; color:var(--accent); margin-bottom:6px;">${escapeHtml(p.title)}</div>
+          ${(p.lines || []).map(l => `<div class="jp">${escapeHtml(l)}</div>`).join("")}
+        </div>
+      `).join("");
+
+      return `
+        <div class="section-card">
+          <div class="section-header">
+            <div class="section-title-group">
+              <h2>📖 第${lesson.number}課 · ${escapeHtml(lesson.title)}</h2>
+              <p class="section-subtitle">${escapeHtml(lesson.titleRu || "")} · стр. ${lesson.bookPageStart}</p>
+            </div>
+          </div>
+          <div class="banner-tip">💡 Включи <strong>«🇷🇺 Перевод»</strong> сверху, чтобы видеть русский перевод каждого предложения.</div>
+          <div class="group-title">本文 — Основной текст</div>
+          ${dialoguesHtml || '<p style="color:var(--ink-muted);">Нет текста.</p>'}
+          <div class="group-title">1. ぶんの かた — Модели предложений</div>
+          ${patternsHtml || '<p style="color:var(--ink-muted);">Нет моделей.</p>'}
+        </div>
+      `;
+    }
+
+    function renderVocabView(lesson) {
+      const groupsHtml = (lesson.vocab || []).map(g => `
+        <div style="margin-bottom:18px;">
+          <div class="group-title">${escapeHtml(g.title)}</div>
+          <div class="vocab-grid">
+            ${(g.words || []).map(([jp, ru]) => `
+              <div class="vocab-card">
+                <span class="vocab-jp">${escapeHtml(jp)}</span>
+                <span class="vocab-ru">${escapeHtml(ru)}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      const kanjiHtml = (lesson.kanji && lesson.kanji.length) ? `
+        <div style="margin-top:24px;">
+          <div class="group-title">漢字 — Новые иероглифы урока ${lesson.number} (${lesson.kanji.length})</div>
+          <div class="kanji-grid">
+            ${lesson.kanji.map(([ch, read, mean]) => `
+              <div class="kanji-card">
+                <div class="kanji-char">${escapeHtml(ch)}</div>
+                <div class="kanji-meta">
+                  <div class="kanji-read">${escapeHtml(read)}</div>
+                  <div class="kanji-mean">${escapeHtml(mean)}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      return `
+        <div class="section-card">
+          <div class="section-header">
+            <div class="section-title-group">
+              <h2>📚 あたらしい ことば — Урок ${lesson.number}</h2>
+              <p class="section-subtitle">${escapeHtml(lesson.title)} (${escapeHtml(lesson.titleRu || "")})</p>
+            </div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <input type="text" id="vocab-search" class="sentence-input" style="max-width:340px;" placeholder="🔍 Фильтр по слову или переводу..." />
+          </div>
+          ${groupsHtml}
+          ${kanjiHtml}
+        </div>
+      `;
+    }
+
+    function renderGlobalDictView() {
+      const q = dictQuery.trim().toLowerCase();
+      let contentHtml = "";
+
+      if (dictTab === "vocab") {
+        const matches = [];
+        ALL_LESSONS.forEach(l => {
+          (l.vocab || []).forEach(g => {
+            (g.words || []).forEach(([jp, ru]) => {
+              if (!q || jp.toLowerCase().includes(q) || ru.toLowerCase().includes(q) || String(l.number) === q) {
+                matches.push({ jp, ru, lesson: l.number });
+              }
+            });
+          });
+        });
+        const shown = matches.slice(0, 200);
+        contentHtml = `
+          <p style="font-size:0.82rem; color:var(--ink-muted); margin:0 0 12px;">
+            Найдено слов: <strong>${matches.length}</strong>${matches.length > 200 ? ' (показаны первые 200 — уточни поиск)' : ''}
+          </p>
+          <div class="vocab-grid">
+            ${shown.map(m => `
+              <div class="vocab-card" style="cursor:pointer;" data-jump-lesson="${m.lesson}">
+                <div style="display:flex; justify-content:space-between; gap:6px; align-items:baseline;">
+                  <span class="vocab-jp">${escapeHtml(m.jp)}</span>
+                  <span class="badge badge-count">Ур.${m.lesson}</span>
+                </div>
+                <span class="vocab-ru">${escapeHtml(m.ru)}</span>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else {
+        const matches = [];
+        ALL_LESSONS.forEach(l => {
+          (l.kanji || []).forEach(([ch, read, mean]) => {
+            if (!q || ch.includes(q) || read.toLowerCase().includes(q) || mean.toLowerCase().includes(q) || String(l.number) === q) {
+              matches.push({ ch, read, mean, lesson: l.number });
+            }
+          });
+        });
+        const shown = matches.slice(0, 200);
+        contentHtml = `
+          <p style="font-size:0.82rem; color:var(--ink-muted); margin:0 0 12px;">
+            Найдено иероглифов: <strong>${matches.length}</strong>${matches.length > 200 ? ' (показаны первые 200 — уточни поиск)' : ''}
+          </p>
+          <div class="kanji-grid">
+            ${shown.map(m => `
+              <div class="kanji-card" style="cursor:pointer;" data-jump-lesson="${m.lesson}">
+                <div class="kanji-char">${escapeHtml(m.ch)}</div>
+                <div class="kanji-meta">
+                  <div class="kanji-read">${escapeHtml(m.read)}</div>
+                  <div class="kanji-mean">${escapeHtml(m.mean)} · <strong>Ур.${m.lesson}</strong></div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="section-card">
+          <div class="section-header">
+            <div class="section-title-group">
+              <h2>🔎 Словарь и иероглифы всего учебника</h2>
+              <p class="section-subtitle">Мгновенный поиск по всем 34 урокам. Клик по карточке открывает нужный урок.</p>
+            </div>
+            <div class="section-actions">
+              <button type="button" class="btn btn-sm ${dictTab === 'vocab' ? 'btn-primary' : ''}" id="tab-dict-vocab">Словарь</button>
+              <button type="button" class="btn btn-sm ${dictTab === 'kanji' ? 'btn-primary' : ''}" id="tab-dict-kanji">漢字 Кандзи</button>
+            </div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <input type="text" id="global-dict-input" class="sentence-input" style="max-width:420px;" value="${escapeHtml(dictQuery)}" placeholder="Введи слово по-японски, по-русски или номер урока..." />
+          </div>
+          <div id="global-dict-results">${contentHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderMain() {
+      const container = document.getElementById("main-content");
+      const lesson = getLesson(state.activeLessonNum);
+
+      if (state.activeView === "global-dict") {
+        container.innerHTML = renderGlobalDictView();
+        bindGlobalDictHandlers();
+        return;
+      }
+      if (state.activeView === "honbun") {
+        container.innerHTML = renderHonbunView(lesson);
+        return;
+      }
+      if (state.activeView === "vocab") {
+        container.innerHTML = renderVocabView(lesson);
+        const s = document.getElementById("vocab-search");
+        if (s) {
+          s.oninput = () => {
+            const q = s.value.trim().toLowerCase();
+            container.querySelectorAll(".vocab-card, .kanji-card").forEach(c => {
+              c.style.display = c.textContent.toLowerCase().includes(q) ? "" : "none";
+            });
+          };
+        }
+        return;
+      }
+      if (state.activeView === "custom") {
+        const cs = state.customSections.find(x => x.id === state.activeSectionId);
+        if (cs) {
+          container.innerHTML = cs.type === "blanks" ? renderBlanksExercise(cs, true) : renderRewriteExercise(cs, true);
+          bindExerciseHandlers(cs, true);
+          return;
+        }
+      }
+
+      const ex = (lesson.exercises || []).find(e => e.id === state.activeSectionId) || (lesson.exercises || [])[0];
+      if (!ex) {
+        container.innerHTML = renderHonbunView(lesson);
+        return;
+      }
+      state.activeSectionId = ex.id;
+      container.innerHTML = ex.type === "blanks" ? renderBlanksExercise(ex, false) : renderRewriteExercise(ex, false);
+      bindExerciseHandlers(ex, false);
+    }
+
+    function bindGlobalDictHandlers() {
+      const root = document.getElementById("main-content");
+      const inp = document.getElementById("global-dict-input");
+      if (inp) {
+        inp.focus();
+        inp.setSelectionRange(inp.value.length, inp.value.length);
+        inp.oninput = () => {
+          dictQuery = inp.value;
+          renderMain();
+        };
+      }
+      document.getElementById("tab-dict-vocab").onclick = () => { dictTab = "vocab"; renderMain(); };
+      document.getElementById("tab-dict-kanji").onclick = () => { dictTab = "kanji"; renderMain(); };
+      root.querySelectorAll("[data-jump-lesson]").forEach(el => {
+        el.onclick = () => selectLesson(Number(el.dataset.jumpLesson), true);
+      });
+    }
+
+    function bindExerciseHandlers(ex, isCustom) {
+      const root = document.getElementById("main-content");
+
+      root.querySelectorAll("input[data-key]").forEach(inp => {
+        inp.addEventListener("focus", () => { focusedBlankKey = inp.dataset.key; });
+        inp.addEventListener("input", () => {
+          let val = inp.value;
+          if (state.settings.romaji) {
+            const conv = convertRomaji(val, inp.dataset.particle === "1");
+            if (conv !== val) { inp.value = conv; val = conv; }
+          }
+          state.answers[inp.dataset.key] = val;
+          inp.classList.toggle("filled", val.trim().length > 0);
+          delete state.checked[ex.id];
+          pendingConfirm = null;
+          saveState();
+          renderSidebar();
+        });
+      });
+
+      const noteEl = root.querySelector("textarea[data-note-for]");
+      if (noteEl) {
+        noteEl.oninput = () => { state.notes[noteEl.dataset.noteFor] = noteEl.value; saveState(); };
+      }
+
+      // Smart chip pick for single or multi-blank items
+      root.querySelectorAll("[data-pick-item]").forEach(btn => {
+        btn.onclick = () => {
+          const keys = btn.dataset.keys.split(",");
+          const val = btn.dataset.val;
+          let targetKey = null;
+          if (keys.length === 1) {
+            targetKey = keys[0];
+            state.answers[targetKey] = state.answers[targetKey] === val ? "" : val;
+          } else {
+            if (focusedBlankKey && keys.includes(focusedBlankKey)) {
+              targetKey = focusedBlankKey;
+            } else {
+              targetKey = keys.find(k => !(state.answers[k] || "").trim()) || keys[keys.length - 1];
+            }
+            state.answers[targetKey] = val;
+            // Advance focus hint to next empty blank
+            const nextEmpty = keys.find(k => !(state.answers[k] || "").trim());
+            focusedBlankKey = nextEmpty || null;
+          }
+          delete state.checked[ex.id];
+          pendingConfirm = null;
+          saveState();
+          renderAll();
+        };
+      });
+
+      // Append chip for rewrite
+      root.querySelectorAll("[data-append-for]").forEach(btn => {
+        btn.onclick = () => {
+          const k = btn.dataset.appendFor;
+          state.answers[k] = (state.answers[k] || "") + btn.dataset.val;
+          delete state.checked[ex.id];
+          pendingConfirm = null;
+          saveState();
+          renderAll();
+          root.querySelector(`input[data-key="${k}"]`)?.focus();
+        };
+      });
+
+      root.querySelectorAll("[data-copy-prompt]").forEach(btn => {
+        btn.onclick = () => {
+          const k = btn.dataset.copyPrompt;
+          state.answers[k] = btn.dataset.prompt;
+          delete state.checked[ex.id];
+          pendingConfirm = null;
+          saveState();
+          renderAll();
+          root.querySelector(`input[data-key="${k}"]`)?.focus();
+        };
+      });
+
+      root.querySelectorAll("[data-hint-for]").forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.hintFor;
+          state.revealedHints[id] = !state.revealedHints[id];
+          saveState();
+          renderMain();
+        };
+      });
+
+      const act = name => root.querySelector(`[data-action="${name}"]`);
+      if (act("check")) {
+        act("check").onclick = () => {
+          pendingConfirm = null;
+          state.checked[ex.id] = true;
+          saveState();
+          renderMain();
+        };
+      }
+      if (act("hide-check")) {
+        act("hide-check").onclick = () => {
+          delete state.checked[ex.id];
+          saveState();
+          renderMain();
+        };
+      }
+      if (act("show-answers")) {
+        act("show-answers").onclick = () => {
+          if (pendingConfirm !== "show-answers") { pendingConfirm = "show-answers"; renderMain(); return; }
+          pendingConfirm = null;
+          getExerciseUnits(ex).forEach(u => {
+            if (u.displayAnswer && !u.displayAnswer.startsWith("Пример")) {
+              state.answers[u.key] = u.displayAnswer;
+            } else if (u.answers && u.answers.length) {
+              state.answers[u.key] = u.answers[0];
+            }
+          });
+          state.checked[ex.id] = true;
+          saveState();
+          renderAll();
+        };
+      }
+      if (act("reset")) {
+        act("reset").onclick = () => {
+          if (pendingConfirm !== "reset") { pendingConfirm = "reset"; renderMain(); return; }
+          pendingConfirm = null;
+          getExerciseUnits(ex).forEach(u => delete state.answers[u.key]);
+          delete state.checked[ex.id];
+          saveState();
+          renderAll();
+          showToast("Раздел очищен");
+        };
+      }
+      if (act("copy")) {
+        act("copy").onclick = () => {
+          const text = buildCopyText(ex);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => showToast("Ответы скопированы!")).catch(() => openCopyModal(text));
+          } else {
+            openCopyModal(text);
+          }
+        };
+      }
+      if (act("delete-custom")) {
+        act("delete-custom").onclick = () => {
+          if (pendingConfirm !== "delete-custom") { pendingConfirm = "delete-custom"; renderMain(); return; }
+          pendingConfirm = null;
+          state.customSections = state.customSections.filter(s => s.id !== ex.id);
+          selectLesson(state.activeLessonNum, true);
+          showToast("Задание удалено");
+        };
+      }
+    }
+
+    function buildCopyText(ex) {
+      const lesson = getLesson(state.activeLessonNum);
+      const lines = [`日本語初歩 — Урок ${lesson.number} · ${ex.title}`];
+      (ex.groups || []).forEach(g => {
+        if (g.label) lines.push("", g.label);
+        (g.items || []).forEach(it => {
+          if (ex.type === "blanks") {
+            if (it.prompt) lines.push(`${it.num || ""} ${it.prompt}`);
+            const filled = String(it.template || "").replace(/\{\{(\d+)\}\}/g, (_, idx) => {
+              const k = blankKey(it, Number(idx));
+              return `【${state.answers[k] || "＿"}】`;
+            });
+            lines.push(`${it.prompt ? "   " : (it.num || "")} ${filled}`);
+          } else {
+            lines.push(`${it.num || ""} ${it.prefix || ""}${state.answers[it.id] || "—"}${it.suffix || ""}`);
+          }
+        });
+      });
+      return lines.join("\n");
+    }
+
+    function openCopyModal(text) {
+      const m = document.getElementById("copy-modal");
+      const ta = document.getElementById("copy-textarea");
+      ta.value = text;
+      m.classList.add("open");
+      ta.focus();
+      ta.select();
+    }
+
+    function renderAll() {
+      applySettings();
+      renderSidebar();
+      renderMain();
+    }
+
+    // =========================================================
+    // GLOBAL CONTROLS
+    // =========================================================
+    function closeMobileSidebar() {
+      document.getElementById("sidebar").classList.remove("open");
+      document.getElementById("sidebar-backdrop").classList.remove("open");
+    }
+
+    document.getElementById("mobile-menu-btn").onclick = () => {
+      document.getElementById("sidebar").classList.add("open");
+      document.getElementById("sidebar-backdrop").classList.add("open");
+    };
+    document.getElementById("close-sidebar-btn").onclick = closeMobileSidebar;
+    document.getElementById("sidebar-backdrop").onclick = closeMobileSidebar;
+
+    document.getElementById("lesson-select").onchange = e => {
+      selectLesson(Number(e.target.value), true);
+      closeMobileSidebar();
+    };
+    document.getElementById("prev-lesson-btn").onclick = () => {
+      if (state.activeLessonNum > 1) selectLesson(state.activeLessonNum - 1, true);
+    };
+    document.getElementById("next-lesson-btn").onclick = () => {
+      if (state.activeLessonNum < ALL_LESSONS.length) selectLesson(state.activeLessonNum + 1, true);
+    };
+
+    document.getElementById("global-dict-btn").onclick = () => {
+      state.activeView = "global-dict";
+      saveState();
+      renderAll();
+      closeMobileSidebar();
+    };
+
+    document.getElementById("romaji-toggle").onclick = () => {
+      state.settings.romaji = !state.settings.romaji;
+      saveState();
+      applySettings();
+      showToast(state.settings.romaji ? "Авто-хирагана включена" : "Авто-хирагана выключена");
+    };
+    document.getElementById("trans-toggle").onclick = () => {
+      state.settings.showTranslation = !state.settings.showTranslation;
+      saveState();
+      renderAll();
+    };
+    document.getElementById("font-inc").onclick = () => {
+      state.settings.jpScale = Math.min(1.4, +(state.settings.jpScale + 0.1).toFixed(2));
+      saveState();
+      applySettings();
+    };
+    document.getElementById("font-dec").onclick = () => {
+      state.settings.jpScale = Math.max(0.85, +(state.settings.jpScale - 0.1).toFixed(2));
+      saveState();
+      applySettings();
+    };
+    document.getElementById("theme-toggle").onclick = () => {
+      state.settings.theme = state.settings.theme === "dark" ? "light" : "dark";
+      saveState();
+      applySettings();
+    };
+    document.getElementById("print-btn").onclick = () => window.print();
+
+    document.getElementById("toc-toggle").onclick = () => {
+      const list = document.getElementById("toc-list");
+      const open = list.style.display === "none";
+      list.style.display = open ? "flex" : "none";
+      document.getElementById("toc-arrow").textContent = open ? "▴" : "▾";
+    };
+
+    document.getElementById("export-btn").onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `nihongo-shoho-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Бэкап скачан");
+    };
+    document.getElementById("import-btn").onclick = () => document.getElementById("import-file").click();
+    document.getElementById("import-file").onchange = e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state = { ...structuredClone(defaultState), ...parsed, settings: { ...defaultState.settings, ...(parsed.settings || {}) } };
+          saveState();
+          renderAll();
+          showToast("Прогресс восстановлен!");
+        } catch {
+          showToast("Ошибка чтения JSON");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    };
+
+    // Builder modal
+    const bModal = document.getElementById("builder-modal");
+    const bLesson = document.getElementById("b-lesson");
+    bLesson.innerHTML = ALL_LESSONS.map(l => `<option value="${l.number}">Урок ${l.number}: ${escapeHtml(l.title)}</option>`).join("");
+
+    document.getElementById("open-builder-btn").onclick = () => {
+      bLesson.value = String(state.activeLessonNum);
+      bModal.classList.add("open");
+      closeMobileSidebar();
+    };
+    document.getElementById("close-builder-btn").onclick = () => bModal.classList.remove("open");
+    bModal.addEventListener("click", e => { if (e.target === bModal) bModal.classList.remove("open"); });
+
+    document.getElementById("save-builder-btn").onclick = () => {
+      const lessonNum = Number(bLesson.value);
+      const title = document.getElementById("b-title").value.trim() || `Урок ${lessonNum} — ДЗ`;
+      const mode = document.getElementById("b-type").value;
+      const choices = document.getElementById("b-choices").value.split(",").map(s => s.trim()).filter(Boolean);
+      const rawLines = document.getElementById("b-lines").value.split("\n").map(s => s.trim()).filter(Boolean);
+      const errEl = document.getElementById("builder-err");
+
+      if (!rawLines.length) {
+        errEl.textContent = "Добавь хотя бы одну строку упражнения.";
+        errEl.style.display = "block";
+        return;
+      }
+      errEl.style.display = "none";
+
+      const id = "custom-" + Date.now();
+      const items = rawLines.map((line, i) => {
+        const iid = `${id}-${i}`;
+        if (mode === "rewrite") {
+          const [prompt, ans] = line.split("|").map(s => s.trim());
+          return { id: iid, num: `(${i+1})`, prompt, answers: ans ? [ans] : [], displayAnswer: ans || "", freeResponse: !ans };
+        }
+        const blanks = [];
+        const tpl = line.replace(/\((.*?)\)/g, (_, inner) => {
+          const idx = blanks.length;
+          const ans = inner.trim();
+          blanks.push({ answers: ans ? [ans] : [], displayAnswer: ans, freeResponse: !ans });
+          return `{{${idx}}}`;
+        });
+        if (!blanks.length) {
+          blanks.push({ answers: [], freeResponse: true });
+          return { id: iid, num: `(${i+1})`, template: tpl + " {{0}}", blanks };
+        }
+        return { id: iid, num: `(${i+1})`, template: tpl, blanks };
+      });
+
+      state.customSections.push({
+        id,
+        lessonNum,
+        title,
+        subtitle: `Урок ${lessonNum}`,
+        type: mode === "rewrite" ? "rewrite" : "blanks",
+        blankStyle: mode === "box" ? "box" : "circle",
+        description: `Пользовательское задание (Урок ${lessonNum}).`,
+        choices,
+        groups: [{ label: "", quickChips: choices, items }]
+      });
+      state.activeView = "custom";
+      state.activeSectionId = id;
+      saveState();
+      bModal.classList.remove("open");
+      document.getElementById("b-title").value = "";
+      document.getElementById("b-lines").value = "";
+      renderAll();
+      showToast("Задание добавлено!");
+    };
+
+    // Copy modal
+    const cModal = document.getElementById("copy-modal");
+    document.getElementById("close-copy-modal").onclick = () => cModal.classList.remove("open");
+    document.getElementById("copy-select-btn").onclick = () => {
+      const ta = document.getElementById("copy-textarea");
+      ta.select();
+      try { document.execCommand("copy"); showToast("Скопировано!"); }
+      catch { showToast("Нажми Ctrl+C"); }
+    };
+
+    // Register Service Worker for offline PWA support (only on http/https)
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
